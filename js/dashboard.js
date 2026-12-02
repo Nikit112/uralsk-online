@@ -20,7 +20,18 @@ if (['Сис админ', 'Главный администратор', 'Губе
   document.getElementById('adminBtn').style.display = 'block';
 }
 
-// ========== 2. КАТЕГОРИИ С ФОНАМИ ==========
+// ========== 2. КАТЕГОРИИ (С ИКОНКАМИ) ==========
+const ICONS = {
+  'news': '📰',
+  'tasks': '📋',
+  'meetings': '🤝',
+  'info': 'ℹ️',
+  'min-justice': '⚖️',
+  'min-defense': '🛡️',
+  'min-internal': '🚔',
+  'min-social': '👥'
+};
+
 let allCategories = [];
 const grid = document.getElementById('cardsGrid');
 
@@ -32,13 +43,16 @@ async function loadCategories() {
   allCategories.forEach(c => {
     const div = document.createElement('div');
     div.className = 'card';
-    // Подставляем фон, если он есть в базе
-    if (c.bg_image) {
-      div.style.backgroundImage = `url('${c.bg_image}')`;
-    }
+    
+    // Берем иконку из объекта, если нет — ставим стандартную
+    const icon = ICONS[c.slug] || '📄';
+
     div.innerHTML = `
-      <span>${c.title}</span>
-      <small>Перейти в раздел</small>
+      <div class="card-icon">${icon}</div>
+      <div class="card-text">
+        <span>${c.title}</span>
+        <small>Перейти в раздел</small>
+      </div>
     `;
     div.onclick = () => switchView(c.slug);
     grid.appendChild(div);
