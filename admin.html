@@ -6,55 +6,75 @@
 <title>Управление — Правительство РП</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-  .admin-container { padding: 30px; max-width: 1200px; margin: 0 auto; }
-  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-  .panel { background: #0f172a; border: 1px solid rgba(96,165,250,0.3); border-radius: 14px; padding: 24px; }
-  .panel h3 { color: #60a5fa; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; }
-  .panel input, .panel select { width: 100%; padding: 10px; margin-bottom: 12px; background: #020617; border: 1px solid #334155; color: #fff; border-radius: 8px; }
-  .panel button { width: 100%; padding: 12px; background: linear-gradient(135deg,#1e3a8a,#3b82f6); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
-  .user-list { margin-top: 20px; }
-  .user-item { display: flex; justify-content: space-between; align-items: center; background: #020617; padding: 12px; border-radius: 8px; margin-bottom: 8px; border-left: 3px solid #3b82f6; }
-  .user-item span { font-size: 14px; }
-  .role-badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; color: white; }
+  .admin-container { padding: 30px; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 350px 1fr; gap: 30px; }
+  .panel { background: #0f172a; border: 1px solid rgba(96,165,250,0.3); border-radius: 14px; padding: 24px; height: fit-content; }
+  .panel h3 { color: #60a5fa; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; border-bottom: 1px solid rgba(96,165,250,0.2); padding-bottom: 10px; }
+  .panel label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; text-transform: uppercase; }
+  .panel input, .panel select { width: 100%; padding: 10px; margin-bottom: 15px; background: #020617; border: 1px solid #334155; color: #fff; border-radius: 8px; font-size: 14px; }
+  .panel button { width: 100%; padding: 12px; background: linear-gradient(135deg,#1e3a8a,#3b82f6); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+  .panel button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(59,130,246,0.4); }
+  
+  .users-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .users-table th { text-align: left; color: #94a3b8; font-size: 12px; text-transform: uppercase; padding: 10px; border-bottom: 1px solid rgba(96,165,250,0.2); }
+  .users-table td { padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; vertical-align: middle; }
+  .role-badge { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; color: white; display: inline-block; }
+  .role-select { padding: 6px; background: #020617; border: 1px solid #334155; color: #fff; border-radius: 6px; width: 100%; max-width: 220px; }
+  .save-btn { padding: 6px 12px; background: #3b82f6; color: #fff; border: none; border-radius: 6px; cursor: pointer; margin-left: 8px; font-size: 12px; }
+  .save-btn:hover { background: #2563eb; }
 </style>
 </head>
 <body class="dash">
 <header class="topbar">
   <div class="topbar-title">🏛️ Панель Управления <span>Сис-Админ</span></div>
   <div class="topbar-right">
-    <button class="logout-btn" onclick="window.location.href='dashboard.html'">Назад в кабинет</button>
+    <button class="logout-btn" onclick="window.location.href='dashboard.html'">← Назад в кабинет</button>
   </div>
 </header>
 
 <main class="admin-container">
-  <div class="admin-grid">
+  
+  <!-- ЛЕВАЯ ПАНЕЛЬ: СОЗДАНИЕ РОЛЕЙ -->
+  <div class="panel">
+    <h3>Создать новую роль</h3>
+    <label>Название должности</label>
+    <input type="text" id="roleName" placeholder="Напр. Губернатор">
     
-    <!-- Создание ролей -->
-    <div class="panel">
-      <h3>Создать новую роль</h3>
-      <input type="text" id="roleName" placeholder="Название (напр. Губернатор)">
-      <input type="text" id="roleColor" placeholder="Цвет текста (напр. #ffffff)" value="#ffffff">
-      <input type="text" id="roleGradient" placeholder="Градиент (напр. linear-gradient(135deg,#1e3a8a,#3b82f6))" value="linear-gradient(135deg,#1e3a8a,#3b82f6)">
-      <input type="text" id="roleGlow" placeholder="Свечение (напр. 0 0 20px #3b82f6)" value="0 0 20px rgba(59,130,246,0.6)">
-      <button id="createRoleBtn">Создать роль</button>
+    <label>Градиент (CSS)</label>
+    <input type="text" id="roleGradient" value="linear-gradient(135deg,#1e3a8a,#3b82f6)">
+    
+    <label>Свечение (CSS box-shadow)</label>
+    <input type="text" id="roleGlow" value="0 0 20px rgba(59,130,246,0.6)">
+    
+    <div style="margin-bottom: 15px;">
+      <label style="display:inline-block; margin-right:15px;">Предпросмотр:</label>
+      <span id="previewBadge" class="role-badge" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6); box-shadow:0 0 20px rgba(59,130,246,0.6);">Название</span>
     </div>
 
-    <!-- Назначение ролей -->
-    <div class="panel">
-      <h3>Назначить роль сотруднику</h3>
-      <input type="email" id="targetEmail" placeholder="Почта сотрудника (напр. user@uralsk.online)">
-      <select id="roleSelect"></select>
-      <button id="assignRoleBtn">Назначить роль</button>
-    </div>
+    <button id="createRoleBtn">Создать роль</button>
 
-  </div>
-
-  <div class="panel" style="margin-top: 30px;">
-    <h3>Список сотрудников</h3>
-    <div class="user-list" id="usersList">
+    <h3 style="margin-top: 30px;">Существующие роли</h3>
+    <div id="rolesList" style="max-height: 250px; overflow-y: auto;">
       <p style="color:#64748b">Загрузка...</p>
     </div>
   </div>
+
+  <!-- ПРАВАЯ ПАНЕЛЬ: СПИСОК СОТРУДНИКОВ -->
+  <div class="panel">
+    <h3>Сотрудники</h3>
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>ФИО / Логин</th>
+          <th>Текущая роль</th>
+          <th>Назначить роль</th>
+        </tr>
+      </thead>
+      <tbody id="usersList">
+        <tr><td colspan="3" style="text-align:center; color:#64748b">Загрузка...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
 </main>
 
 <script type="module" src="js/admin.js"></script>
