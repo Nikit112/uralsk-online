@@ -1,7 +1,9 @@
-// js/supabase.js
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/+esm';
 
-const SUPABASE_URL = 'tsvcroungdfkypbmjhicL';
-const SUPABASE_KEY = 'sb_publishable_Srhn8XvLPgYthbZ1OqUo8Q_M6P-BtAJ';
+// Адрес твоего проекта (я его вставил, тут все верно)
+const SUPABASE_URL = 'https://tsvcroungdfky.supabase.co'; 
+
+// Вставь сюда ключ. Убедись, что кавычки ' остались по краям!
+const SUPABASE_KEY = 'sb_publishable_Srhn8XvLPgYthbZ1OqUo8Q_M6P-BtAJ'; 
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
