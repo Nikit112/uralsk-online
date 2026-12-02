@@ -3,28 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Кабинет — Правительство РП «Уральск онлайн»</title>
+<title>Правительство РП «Уральск онлайн»</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="dash">
 
 <header class="topbar">
   <div class="topbar-title">
-    <span style="font-size:28px;">🏛️</span> 
+    <span style="font-size:32px; filter: drop-shadow(0 0 10px rgba(96,165,250,0.5));">🏛️</span> 
     <div>
-      <div style="font-size:14px; color:#94a3b8; letter-spacing:1px;">ОФИЦИАЛЬНЫЙ ПОРТАЛ</div>
-      <div style="font-size:18px; color:#fff; letter-spacing:2px;">ПРАВИТЕЛЬСТВО РП «УРАЛЬСК ОНЛАЙН»</div>
+      <div>Официальный портал</div>
+      <div>Правительство РП «Уральск онлайн»</div>
     </div>
   </div>
   <div class="topbar-right">
-    <button class="logout-btn" id="adminBtn" style="display:none; margin-right:10px; border-color:#60a5fa; color:#60a5fa;" onclick="window.location.href='admin.html'">Панель управления</button>
+    <button class="logout-btn" id="adminBtn" style="display:none; border-color:#3b82f6; color:#60a5fa;" onclick="window.location.href='admin.html'">Панель управления</button>
     <div class="user-chip" id="userChip">Загрузка...</div>
     <button class="logout-btn" id="logoutBtn">Выйти</button>
   </div>
 </header>
 
 <div class="layout">
-  <!-- ЛЕВОЕ МЕНЮ -->
   <aside class="sidebar">
     <div class="sidebar-title">Разделы</div>
     <a href="#" class="nav-item active" data-target="dashboard">Главная страница</a>
@@ -39,18 +38,22 @@
     <a href="#" class="nav-item" data-target="min-social">Мин. Соц. Политики</a>
   </aside>
 
-  <!-- ЦЕНТРАЛЬНАЯ ЧАСТЬ -->
   <main class="main-content">
     
     <div id="view-dashboard" class="view active">
-      <div class="page-header">
-        <h2>Оперативная сводка</h2>
-        <p>Актуальная информация для сотрудников Аппарата Правительства</p>
+      <div class="hero-banner">
+        <h1>Добро пожаловать в Аппарат Правительства</h1>
+        <p>Единая система управления, контроля поручений и информационного обеспечения государственных структур РП «Уральск онлайн».</p>
       </div>
 
-      <div class="cards-row" id="cardsGrid"></div>
+      <div class="page-header" style="margin-top:20px;">
+        <h2>Быстрый доступ</h2>
+        <p>Перейдите в нужный раздел ведомства</p>
+      </div>
 
-      <div class="feed-container">
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <div class="feed-container" style="margin-top:20px;">
         <h3>Последние события</h3>
         <div id="feed"></div>
       </div>
@@ -71,33 +74,6 @@
     </div>
 
   </main>
-
-  <!-- ПРАВАЯ КОЛОНКА -->
-  <aside class="right-sidebar">
-    <div class="info-card profile-card">
-      <h4>Сотрудник</h4>
-      <div style="margin-top:15px;">
-        <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">ФИО</div>
-        <div style="font-weight:600; color:#fff; margin-bottom:12px;" id="profName">-</div>
-        
-        <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">Должность</div>
-        <div id="profRole" style="font-weight:700; margin-bottom:12px;">-</div>
-        
-        <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">Статус</div>
-        <div style="color:#22c55e; font-weight:600; display:flex; align-items:center; gap:6px;">
-          <span style="width:8px; height:8px; background:#22c55e; border-radius:50%; display:inline-block;"></span> В сети
-        </div>
-      </div>
-    </div>
-
-    <div class="info-card">
-      <h4>Контакты Аппарата</h4>
-      <div style="font-size:13px; color:#cbd5e1; margin-top:15px; line-height:1.8;">
-        <div style="margin-bottom:10px;"><b>Приемная Губернатора:</b><br>+7 (999) 000-00-01</div>
-        <div><b>Секретариат:</b><br>+7 (999) 000-00-02</div>
-      </div>
-    </div>
-  </aside>
 </div>
 
 <div class="modal-bg" id="modalBg">
