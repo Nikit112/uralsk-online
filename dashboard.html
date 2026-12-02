@@ -10,10 +10,14 @@
 
 <header class="topbar">
   <div class="topbar-title">
-    <span style="font-size:24px;">🏛️</span> Правительство РП <span>«Уральск онлайн»</span>
+    <span style="font-size:28px;">🏛️</span> 
+    <div>
+      <div style="font-size:14px; color:#94a3b8; letter-spacing:1px;">ОФИЦИАЛЬНЫЙ ПОРТАЛ</div>
+      <div style="font-size:18px; color:#fff; letter-spacing:2px;">ПРАВИТЕЛЬСТВО РП «УРАЛЬСК ОНЛАЙН»</div>
+    </div>
   </div>
   <div class="topbar-right">
-    <button class="logout-btn" id="adminBtn" style="display:none; margin-right:10px;" onclick="window.location.href='admin.html'">Управление</button>
+    <button class="logout-btn" id="adminBtn" style="display:none; margin-right:10px; border-color:#60a5fa; color:#60a5fa;" onclick="window.location.href='admin.html'">Панель управления</button>
     <div class="user-chip" id="userChip">Загрузка...</div>
     <button class="logout-btn" id="logoutBtn">Выйти</button>
   </div>
@@ -22,7 +26,7 @@
 <div class="layout">
   <!-- ЛЕВОЕ МЕНЮ -->
   <aside class="sidebar">
-    <div class="sidebar-title">Навигация</div>
+    <div class="sidebar-title">Разделы</div>
     <a href="#" class="nav-item active" data-target="dashboard">Главная страница</a>
     <a href="#" class="nav-item" data-target="news">Официальные новости</a>
     <a href="#" class="nav-item" data-target="tasks">Поручения и задачи</a>
@@ -38,67 +42,64 @@
   <!-- ЦЕНТРАЛЬНАЯ ЧАСТЬ -->
   <main class="main-content">
     
-    <!-- Блок, который меняется в зависимости от выбранного меню -->
-    <div id="contentArea">
+    <div id="view-dashboard" class="view active">
+      <div class="page-header">
+        <h2>Оперативная сводка</h2>
+        <p>Актуальная информация для сотрудников Аппарата Правительства</p>
+      </div>
+
+      <div class="cards-row" id="cardsGrid"></div>
+
+      <div class="feed-container">
+        <h3>Последние события</h3>
+        <div id="feed"></div>
+      </div>
+    </div>
+
+    <div id="view-category" class="view" style="display:none;">
+      <div class="page-header" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h2 id="catTitle">Раздел</h2>
+          <p id="catDesc">Описание</p>
+        </div>
+        <button class="btn-primary" id="addPostBtn">+ Создать запись</button>
+      </div>
       
-      <!-- Главная (Оперативная сводка) -->
-      <div id="view-dashboard" class="view active">
-        <div class="page-header">
-          <h2>Оперативная сводка</h2>
-          <p>Актуальная информация для сотрудников Аппарата</p>
-        </div>
-
-        <div class="cards-row" id="cardsGrid">
-          <!-- JS вставит сюда быстрые ссылки на разделы -->
-        </div>
-
-        <div class="feed-container">
-          <h3 style="margin-bottom: 20px; color:#fff; font-size: 18px; border-bottom: 1px solid #334155; padding-bottom: 10px;">Последние события</h3>
-          <div id="feed"></div>
-        </div>
+      <div class="feed-container" style="margin-top:20px;">
+        <div id="categoryFeed"></div>
       </div>
-
-      <!-- Динамический раздел (Новости, Задачи, Министерства) -->
-      <div id="view-category" class="view" style="display:none;">
-        <div class="page-header" style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <h2 id="catTitle">Название раздела</h2>
-            <p id="catDesc">Описание раздела</p>
-          </div>
-          <button class="logout-btn" style="background:#3b82f6; color:#fff; border-color:#3b82f6;" id="addPostBtn">+ Создать запись</button>
-        </div>
-        
-        <div class="feed-container" style="margin-top:20px;">
-          <div id="categoryFeed"></div>
-        </div>
-      </div>
-
     </div>
 
   </main>
 
   <!-- ПРАВАЯ КОЛОНКА -->
   <aside class="right-sidebar">
-    <div class="info-card">
-      <h4>Ваш профиль</h4>
-      <div style="margin-top:15px; font-size:14px; line-height:1.8;">
-        <div><span style="color:#94a3b8;">ФИО:</span> <span id="profName">-</span></div>
-        <div><span style="color:#94a3b8;">Роль:</span> <span id="profRole">-</span></div>
-        <div><span style="color:#94a3b8;">Статус:</span> <span style="color:#22c55e;">В сети</span></div>
+    <div class="info-card profile-card">
+      <h4>Сотрудник</h4>
+      <div style="margin-top:15px;">
+        <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">ФИО</div>
+        <div style="font-weight:600; color:#fff; margin-bottom:12px;" id="profName">-</div>
+        
+        <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">Должность</div>
+        <div id="profRole" style="font-weight:700; margin-bottom:12px;">-</div>
+        
+        <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">Статус</div>
+        <div style="color:#22c55e; font-weight:600; display:flex; align-items:center; gap:6px;">
+          <span style="width:8px; height:8px; background:#22c55e; border-radius:50%; display:inline-block;"></span> В сети
+        </div>
       </div>
     </div>
 
     <div class="info-card">
       <h4>Контакты Аппарата</h4>
-      <p style="font-size:13px; color:#cbd5e1; margin-top:10px; line-height:1.6;">
-        Приемная Губернатора:<br> <b>+7 (999) 000-00-01</b><br><br>
-        Секретариат:<br> <b>+7 (999) 000-00-02</b>
-      </p>
+      <div style="font-size:13px; color:#cbd5e1; margin-top:15px; line-height:1.8;">
+        <div style="margin-bottom:10px;"><b>Приемная Губернатора:</b><br>+7 (999) 000-00-01</div>
+        <div><b>Секретариат:</b><br>+7 (999) 000-00-02</div>
+      </div>
     </div>
   </aside>
 </div>
 
-<!-- Модальное окно -->
 <div class="modal-bg" id="modalBg">
   <div class="modal" id="modalContent"></div>
 </div>
