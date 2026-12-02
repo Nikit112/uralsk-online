@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кабинет — Правительство РП «Уральск онлайн»</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dash">
+
+<header class="topbar">
+  <div class="topbar-title">🏛️ Правительство РП <span>«Уральск онлайн»</span></div>
+  <div class="topbar-right">
+    <div class="user-chip" id="userChip">Загрузка...</div>
+    <button class="logout-btn" id="logoutBtn">Выйти</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="section-title">Разделы ведомства</div>
+  <div class="cards-grid" id="cardsGrid"></div>
+
+  <div class="section-title">Последние записи</div>
+  <div id="feed"></div>
+</main>
+
+<!-- Модальное окно -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
