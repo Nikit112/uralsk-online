@@ -9,20 +9,71 @@
 <body class="dash">
 
 <header class="topbar">
-  <div class="topbar-title">🏛️ Правительство РП <span>«Уральск онлайн»</span></div>
+  <div class="topbar-title">
+    <span style="font-size:24px;">🏛️</span> Правительство РП <span>«Уральск онлайн»</span>
+  </div>
   <div class="topbar-right">
+    <button class="logout-btn" id="adminBtn" style="display:none; margin-right:10px;" onclick="window.location.href='admin.html'">Управление</button>
     <div class="user-chip" id="userChip">Загрузка...</div>
     <button class="logout-btn" id="logoutBtn">Выйти</button>
   </div>
 </header>
 
-<main class="container">
-  <div class="section-title">Разделы ведомства</div>
-  <div class="cards-grid" id="cardsGrid"></div>
+<div class="layout">
+  <!-- ЛЕВОЕ МЕНЮ -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Навигация</div>
+    <a href="#" class="nav-item active">Главная страница</a>
+    <a href="#" class="nav-item">Официальные новости</a>
+    <a href="#" class="nav-item">Поручения и задачи</a>
+    <a href="#" class="nav-item">Заседания и собрания</a>
+    
+    <div class="sidebar-title" style="margin-top:30px;">Министерства</div>
+    <a href="#" class="nav-item">Мин. Юстиции</a>
+    <a href="#" class="nav-item">Мин. Обороны</a>
+    <a href="#" class="nav-item">Мин. Внутренних Дел</a>
+    <a href="#" class="nav-item">Мин. Соц. Политики</a>
+  </aside>
 
-  <div class="section-title">Последние записи</div>
-  <div id="feed"></div>
-</main>
+  <!-- ЦЕНТРАЛЬНАЯ ЧАСТЬ (ЛЕНТА) -->
+  <main class="main-content">
+    <div class="page-header">
+      <h2>Оперативная сводка</h2>
+      <p>Актуальная информация для сотрудников Аппарата</p>
+    </div>
+
+    <!-- Карточки разделов (те самые, но сделаем их аккуратнее) -->
+    <div class="cards-row" id="cardsGrid">
+      <!-- Сюда JS вставит кнопки-переходы -->
+    </div>
+
+    <!-- Лента записей -->
+    <div class="feed-container">
+      <h3 style="margin-bottom: 20px; color:#fff; font-size: 18px; border-bottom: 1px solid #334155; padding-bottom: 10px;">Последние события</h3>
+      <div id="feed"></div>
+    </div>
+  </main>
+
+  <!-- ПРАВАЯ КОЛОНКА -->
+  <aside class="right-sidebar">
+    <div class="info-card">
+      <h4>Ваш профиль</h4>
+      <div style="margin-top:15px; font-size:14px; line-height:1.8;">
+        <div><span style="color:#94a3b8;">ФИО:</span> <span id="profName">-</span></div>
+        <div><span style="color:#94a3b8;">Роль:</span> <span id="profRole">-</span></div>
+        <div><span style="color:#94a3b8;">Статус:</span> <span style="color:#22c55e;">В сети</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h4>Контакты Аппарата</h4>
+      <p style="font-size:13px; color:#cbd5e1; margin-top:10px; line-height:1.6;">
+        Приемная Губернатора:<br> <b>+7 (999) 000-00-01</b><br><br>
+        Секретариат:<br> <b>+7 (999) 000-00-02</b>
+      </p>
+    </div>
+  </aside>
+</div>
 
 <!-- Модальное окно -->
 <div class="modal-bg" id="modalBg">
