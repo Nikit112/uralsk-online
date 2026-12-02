@@ -44,18 +44,31 @@ async function loadFeed() {
   const feed = document.getElementById('feed');
   const { data: posts } = await supabase.from('posts').select('*').order('created_at', { ascending: false }).limit(15);
   if (!posts || !posts.length) { feed.innerHTML = '<p style="color:#64748b">Записей пока нет.</p>'; return; }
-  feed.innerHTML = posts.map(p => `
-    <div class="post-item" style="border-left-color: ${p.priority === 'Срочно' ? '#ef4444' : p.priority === 'Высокий' ? '#f59e0b' : '#3b82f6'}">
-      <h4>${escapeHtml(p.title)}</h4>
-      <p>${escapeHtml(p.body || '')}</p>
-      <div class="post-meta">
-        ${p.status ? `Статус: <b>${p.status}</b> · ` : ''} 
-        Приоритет: <b>${p.priority || 'Обычный'}</b> 
-        ${p.due_date ? ` · Срок: <b>${p.due_date}</b>` : ''} 
-        · Автор: ${escapeHtml(p.author_name || '—')}
+  
+  feed.innerHTML = posts.map(p => {
+    // Определяем цвета для статусов
+    let statusBadge = '';
+    if (p.status === 'Открыта') statusBadge = '<span class="badge status-open">Открыта</span>';
+    if (p.status === 'В работе') statusBadge = '<span class="badge status-progress">В работе</span>';
+    if (p.status === 'Выполнена') statusBadge = '<span class="badge status-done">Выполнена</span>';
+
+    let priorityBadge = '';
+    if (p.priority === 'Высокий') priorityBadge = '<span class="badge priority-high">Высокий</span>';
+    if (p.priority === 'Срочно') priorityBadge = '<span class="badge priority-urgent">Срочно</span>';
+
+    return `
+      <div class="post-item" style="border-left-color: ${p.priority === 'Срочно' ? '#ef4444' : p.priority === 'Высокий' ? '#f59e0b' : '#3b82f6'}">
+        <h4>${escapeHtml(p.title)}</h4>
+        <p>${escapeHtml(p.body || '')}</p>
+        <div class="post-meta">
+          ${priorityBadge} ${statusBadge}
+          ${p.due_date ? `· Срок: <b>${p.due_date}</b>` : ''}
+          · Автор: ${escapeHtml(p.author_name || '—')}
+          · ${new Date(p.created_at).toLocaleString('ru-RU')}
+        </div>
       </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 loadFeed();
 
@@ -74,31 +87,42 @@ async function openCategory(cat) {
   modalContent.innerHTML = `<h3>${cat.title}</h3><p style="color:#94a3b8">Загрузка...</p>`;
 
   const { data: posts } = await supabase.from('posts').select('*').eq('category_slug', cat.slug).order('created_at', { ascending: false });
-
   const isTask = cat.slug === 'tasks';
+
+  let postsHtml = posts && posts.length ? posts.map(p => {
+    let statusBadge = '';
+    if (p.status === 'Открыта') statusBadge = '<span class="badge status-open">Открыта</span>';
+    if (p.status === 'В работе') statusBadge = '<span class="badge status-progress">В работе</span>';
+    if (p.status === 'Выполнена') statusBadge = '<span class="badge status-done">Выполнена</span>';
+
+    let priorityBadge = '';
+    if (p.priority === 'Высокий') priorityBadge = '<span class="badge priority-high">Высокий</span>';
+    if (p.priority === 'Срочно') priorityBadge = '<span class="badge priority-urgent">Срочно</span>';
+
+    return `
+      <div class="post-item" style="border-left-color: ${p.priority === 'Срочно' ? '#ef4444' : p.priority === 'Высокий' ? '#f59e0b' : '#3b82f6'}">
+        <h4>${escapeHtml(p.title)}</h4>
+        <p>${escapeHtml(p.body || '')}</p>
+        <div class="post-meta">
+          ${priorityBadge} ${statusBadge}
+          ${p.due_date ? `· Срок: <b>${p.due_date}</b>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('') : '<p style="color:#64748b">Пока пусто.</p>';
 
   modalContent.innerHTML = `
     <h3>${cat.title}</h3>
-    <div id="catList">
-      ${posts && posts.length ? posts.map(p => `
-        <div class="post-item" style="border-left-color: ${p.priority === 'Срочно' ? '#ef4444' : p.priority === 'Высокий' ? '#f59e0b' : '#3b82f6'}">
-          <h4>${escapeHtml(p.title)}</h4>
-          <p>${escapeHtml(p.body || '')}</p>
-          <div class="post-meta">
-            ${p.status ? `Статус: <b>${p.status}</b> · ` : ''} 
-            Приоритет: <b>${p.priority || 'Обычный'}</b> 
-            ${p.due_date ? ` · Срок: <b>${p.due_date}</b>` : ''}
-          </div>
-        </div>
-      `).join('') : '<p style="color:#64748b">Пока пусто.</p>'}
+    <div id="catList" style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
+      ${postsHtml}
     </div>
-    <hr style="margin:20px 0;border-color:rgba(96,165,250,0.2)">
+    <hr style="border-color:rgba(96,165,250,0.2); margin-bottom:20px;">
     <h3>Добавить запись</h3>
-    <input id="newTitle" placeholder="Заголовок" style="margin-bottom:10px;">
-    <textarea id="newBody" placeholder="Текст записи..." style="margin-bottom:10px;"></textarea>
+    <input id="newTitle" placeholder="Заголовок">
+    <textarea id="newBody" placeholder="Текст записи..."></textarea>
     
     ${isTask ? `
-      <div style="display:flex; gap:10px; margin-bottom:10px;">
+      <div style="display:flex; gap:12px; margin-bottom:12px;">
         <select id="newPriority" style="flex:1;">
           <option value="Обычный">Обычный приоритет</option>
           <option value="Высокий">Высокий приоритет</option>
@@ -113,8 +137,10 @@ async function openCategory(cat) {
       </div>
     ` : ''}
 
-    <button class="primary" id="addBtn">Опубликовать</button>
-    <button class="close" onclick="document.getElementById('modalBg').classList.remove('open')">Закрыть</button>
+    <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+      <button class="close" onclick="document.getElementById('modalBg').classList.remove('open')">Закрыть</button>
+      <button class="primary" id="addBtn">Опубликовать</button>
+    </div>
   `;
 
   document.getElementById('addBtn').onclick = async () => {
